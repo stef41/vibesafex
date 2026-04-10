@@ -1,7 +1,6 @@
 """Tests for security checks."""
 
-import pytest
-from vibesafe.scanner import scan_code
+from vibesafex.scanner import scan_code
 
 
 class TestEvalExec:

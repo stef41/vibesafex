@@ -1,8 +1,7 @@
-"""Tests for vibesafe.complexity module."""
+"""Tests for vibesafex.complexity module."""
 
-import pytest
 
-from vibesafe.complexity import (
+from vibesafex.complexity import (
     ComplexityAnalyzer,
     ComplexityConfig,
     ComplexityIssue,

@@ -1,4 +1,4 @@
-"""Auto-fixer for vibesafe issues."""
+"""Auto-fixer for vibesafex issues."""
 
 from __future__ import annotations
 
@@ -6,9 +6,8 @@ import ast
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
-from vibesafe.scanner import Issue, Scanner
+from vibesafex.scanner import Issue, Scanner
 
 
 @dataclass
@@ -202,8 +201,8 @@ def _fix_star_imports(source: str, issues: list[Issue]) -> tuple[str, list[str]]
     for issue in issues:
         idx = issue.line - 1
         if idx < len(lines) and "import *" in lines[idx]:
-            if "# vibesafe: fix-manually" not in lines[idx]:
-                lines[idx] = lines[idx].rstrip() + "  # vibesafe: fix-manually\n"
+            if "# vibesafex: fix-manually" not in lines[idx]:
+                lines[idx] = lines[idx].rstrip() + "  # vibesafex: fix-manually\n"
                 module = re.search(r"from\s+(\S+)\s+import", lines[idx])
                 mod_name = module.group(1) if module else "module"
                 applied.append(f"Marked star import from '{mod_name}' for manual fix")

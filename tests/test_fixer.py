@@ -1,8 +1,7 @@
 """Tests for the auto-fixer."""
 
-import pytest
-from vibesafe.fixer import fix_source, fix_file, can_fix, FIXABLE_CODES, FixResult
-from vibesafe.scanner import Issue
+from vibesafex.fixer import fix_source, fix_file, can_fix, FIXABLE_CODES, FixResult
+from vibesafex.scanner import Issue
 
 
 class TestCanFix:
@@ -110,13 +109,13 @@ class TestFixStarImports:
         code = "from os import *\npath = getcwd()\n"
         result = fix_source(code)
         assert result.changed
-        assert "vibesafe: fix-manually" in result.fixed_source
+        assert "vibesafex: fix-manually" in result.fixed_source
 
     def test_no_star_import(self):
         code = "from os import getcwd\npath = getcwd()\n"
         result = fix_source(code)
         # No star import, may or may not change depending on other issues
-        assert "vibesafe: fix-manually" not in result.fixed_source
+        assert "vibesafex: fix-manually" not in result.fixed_source
 
 
 class TestFixFile:
@@ -154,7 +153,7 @@ class TestFixResult:
 
 class TestCLIFix:
     def test_fix_command(self, tmp_path):
-        from vibesafe.cli import main
+        from vibesafex.cli import main
         f = tmp_path / "bad.py"
         f.write_text("import os\nimport sys\nx = 1\n")
         exit_code = main(["fix", str(f)])
@@ -164,7 +163,7 @@ class TestCLIFix:
         assert "import sys" not in content
 
     def test_fix_dry_run(self, tmp_path):
-        from vibesafe.cli import main
+        from vibesafex.cli import main
         f = tmp_path / "bad.py"
         original = "import os\nx = 1\n"
         f.write_text(original)
@@ -174,7 +173,7 @@ class TestCLIFix:
         assert f.read_text() == original
 
     def test_fix_directory(self, tmp_path):
-        from vibesafe.cli import main
+        from vibesafex.cli import main
         (tmp_path / "a.py").write_text("import os\nx = 1\n")
         (tmp_path / "b.py").write_text("import sys\ny = 2\n")
         exit_code = main(["fix", str(tmp_path)])
@@ -184,7 +183,7 @@ class TestCLIFix:
 
     def test_fix_json_output(self, tmp_path, capsys):
         import json
-        from vibesafe.cli import main
+        from vibesafex.cli import main
         f = tmp_path / "t.py"
         f.write_text("import os\nx = 1\n")
         main(["fix", str(f), "--format", "json"])
@@ -194,7 +193,7 @@ class TestCLIFix:
         assert data["total_fixes"] >= 1
 
     def test_fix_clean_file(self, tmp_path, capsys):
-        from vibesafe.cli import main
+        from vibesafex.cli import main
         f = tmp_path / "clean.py"
         f.write_text("x = 1\nprint(x)\n")
         exit_code = main(["fix", str(f)])

@@ -1,4 +1,4 @@
-"""Use vibesafe programmatically in a CI pipeline.
+"""Use vibesafex programmatically in a CI pipeline.
 
 Demonstrates: using Scanner for automated quality gates in CI/CD.
 """
@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from vibesafe import Scanner, ScanResult
+from vibesafex import Scanner, ScanResult
 
 
 def ci_scan(project_dir: str, fail_on_warnings: bool = False) -> int:
@@ -16,7 +16,7 @@ def ci_scan(project_dir: str, fail_on_warnings: bool = False) -> int:
     result = scanner.scan_directory(project_dir)
 
     # Print summary header
-    print(f"vibesafe CI scan: {result.files_scanned} files")
+    print(f"vibesafex CI scan: {result.files_scanned} files")
     print(f"  Errors:   {result.error_count}")
     print(f"  Warnings: {result.warning_count}")
     print(f"  Info:     {result.info_count}")
@@ -57,7 +57,7 @@ def greet(name: str) -> str:
 
     # Run the CI scan
     print("=" * 60)
-    print("CI PIPELINE — vibesafe scan")
+    print("CI PIPELINE — vibesafex scan")
     print("=" * 60)
 
     exit_code = ci_scan(str(tmpdir), fail_on_warnings=False)

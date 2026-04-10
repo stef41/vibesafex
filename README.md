@@ -1,21 +1,21 @@
-# vibesafe
+# vibesafex
 
-[![CI](https://github.com/stef41/vibesafe/actions/workflows/ci.yml/badge.svg)](https://github.com/stef41/vibesafe/actions/workflows/ci.yml)
+[![CI](https://github.com/stef41/vibesafex/actions/workflows/ci.yml/badge.svg)](https://github.com/stef41/vibesafex/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
-[![PyPI](https://img.shields.io/pypi/v/vibesafe.svg)](https://pypi.org/project/vibesafe/)
+[![PyPI](https://img.shields.io/pypi/v/vibesafex.svg)](https://pypi.org/project/vibesafex/)
 
 **Stop shipping AI-generated code you haven't reviewed.**
 
-vibesafe catches the bugs your AI coding agent won't tell you about: hallucinated imports, hardcoded secrets, security vulnerabilities, and dead code.
+vibesafex catches the bugs your AI coding agent won't tell you about: hallucinated imports, hardcoded secrets, security vulnerabilities, and dead code.
 
 Built for the vibe coding era. Works with code from Claude Code, Cursor, Copilot, Windsurf, and any AI coding tool.
 
 ## Quick Start
 
 ```bash
-pip install vibesafe
-vibesafe scan .
+pip install vibesafex
+vibesafex scan .
 ```
 
 ## What It Catches
@@ -32,34 +32,34 @@ vibesafe scan .
 
 ### Scan a directory
 ```bash
-vibesafe scan src/
+vibesafex scan src/
 ```
 
 ### Scan specific files
 ```bash
-vibesafe scan main.py utils.py
+vibesafex scan main.py utils.py
 ```
 
 ### Check code from stdin
 ```bash
-echo 'x = eval(input())' | vibesafe check
+echo 'x = eval(input())' | vibesafex check
 ```
 
 ### JSON output (for CI/CD)
 ```bash
-vibesafe scan . --format json
+vibesafex scan . --format json
 ```
 
 ### Filter by severity
 ```bash
-vibesafe scan . --severity error          # Only errors
-vibesafe scan . --fail-on warning         # Fail CI on warnings too
+vibesafex scan . --severity error          # Only errors
+vibesafex scan . --fail-on warning         # Fail CI on warnings too
 ```
 
 ## Python API
 
 ```python
-from vibesafe import scan_code, scan_file, scan_directory
+from vibesafex import scan_code, scan_file, scan_directory
 
 # Scan a string
 issues = scan_code('x = eval(input())')
@@ -77,7 +77,7 @@ print(f"{result.error_count} errors found in {result.files_scanned} files")
 ### Custom scanner configuration
 
 ```python
-from vibesafe import Scanner
+from vibesafex import Scanner
 
 scanner = Scanner(
     severity_threshold="warning",  # Skip info-level
@@ -88,8 +88,8 @@ result = scanner.scan_directory(".")
 
 ## Example Output
 
-<img src="assets/scan_report.svg" alt="vibesafe scan report" width="800">
-<img src="assets/checks_overview.svg" alt="vibesafe checks" width="800">
+<img src="assets/scan_report.svg" alt="vibesafex scan report" width="800">
+<img src="assets/checks_overview.svg" alt="vibesafex checks" width="800">
 
 ```
   ✗ main.py:5:0 [error] VS100: Use of eval() - potential code injection vulnerability
@@ -108,24 +108,24 @@ result = scanner.scan_directory(".")
 repos:
   - repo: local
     hooks:
-      - id: vibesafe
-        name: vibesafe
-        entry: vibesafe scan --fail-on error
+      - id: vibesafex
+        name: vibesafex
+        entry: vibesafex scan --fail-on error
         language: python
         types: [python]
-        additional_dependencies: [vibesafe]
+        additional_dependencies: [vibesafex]
 ```
 
 ## Why Not Just Use Ruff/Pylint?
 
-vibesafe focuses specifically on **AI-generated code patterns** that traditional linters miss:
+vibesafex focuses specifically on **AI-generated code patterns** that traditional linters miss:
 
-- **Hallucinated imports**: AI confidently imports packages that don't exist. vibesafe checks against stdlib, installed packages, and 200+ known popular packages.
-- **Secret leakage**: AI copies real-looking API keys into code. vibesafe detects patterns for 12+ providers.
+- **Hallucinated imports**: AI confidently imports packages that don't exist. vibesafex checks against stdlib, installed packages, and 200+ known popular packages.
+- **Secret leakage**: AI copies real-looking API keys into code. vibesafex detects patterns for 12+ providers.
 - **Placeholder code**: AI leaves `pass`, `...`, `NotImplementedError` stubs that slip through review.
 - **AI anti-patterns**: Mutable defaults, star imports, excessive `Any` — patterns AI generates more often than humans.
 
-Use vibesafe **alongside** your existing linter, not instead of it.
+Use vibesafex **alongside** your existing linter, not instead of it.
 
 ## See Also
 
@@ -133,16 +133,16 @@ Part of the **stef41 LLM toolkit** — open-source tools for every stage of the 
 
 | Project | What it does |
 |---------|-------------|
-| [tokonomics](https://github.com/stef41/tokonomics) | Token counting & cost management for LLM APIs |
-| [datacrux](https://github.com/stef41/datacrux) | Training data quality — dedup, PII, contamination |
+| [tokonomics](https://github.com/stef41/tokonomix) | Token counting & cost management for LLM APIs |
+| [datacrux](https://github.com/stef41/datacruxai) | Training data quality — dedup, PII, contamination |
 | [castwright](https://github.com/stef41/castwright) | Synthetic instruction data generation |
 | [datamix](https://github.com/stef41/datamix) | Dataset mixing & curriculum optimization |
 | [toksight](https://github.com/stef41/toksight) | Tokenizer analysis & comparison |
 | [trainpulse](https://github.com/stef41/trainpulse) | Training health monitoring |
-| [ckpt](https://github.com/stef41/ckpt) | Checkpoint inspection, diffing & merging |
-| [quantbench](https://github.com/stef41/quantbench) | Quantization quality analysis |
+| [ckpt](https://github.com/stef41/ckptkit) | Checkpoint inspection, diffing & merging |
+| [quantbench](https://github.com/stef41/quantbenchx) | Quantization quality analysis |
 | [infermark](https://github.com/stef41/infermark) | Inference benchmarking |
-| [modeldiff](https://github.com/stef41/modeldiff) | Behavioral regression testing |
+| [modeldiff](https://github.com/stef41/modeldiffx) | Behavioral regression testing |
 | [injectionguard](https://github.com/stef41/injectionguard) | Prompt injection detection |
 
 ## License

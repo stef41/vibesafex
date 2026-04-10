@@ -8,11 +8,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
-from vibesafe.checks.security import check_security
-from vibesafe.checks.secrets import check_secrets
-from vibesafe.checks.imports import check_imports
-from vibesafe.checks.dead_code import check_dead_code
-from vibesafe.checks.patterns import check_ai_patterns
+from vibesafex.checks.security import check_security
+from vibesafex.checks.secrets import check_secrets
+from vibesafex.checks.imports import check_imports
+from vibesafex.checks.dead_code import check_dead_code
+from vibesafex.checks.patterns import check_ai_patterns
 
 
 @dataclass

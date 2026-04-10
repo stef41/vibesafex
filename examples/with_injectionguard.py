@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Integration: vibesafe + injectionguard — scan code for security AND prompt injection.
+"""Integration: vibesafex + injectionguard — scan code for security AND prompt injection.
 
-Flow: Use vibesafe to scan source files for common security issues (SQL injection,
+Flow: Use vibesafex to scan source files for common security issues (SQL injection,
 hardcoded secrets, etc.), then use injectionguard to scan any string literals that
 look like hardcoded prompts for injection patterns.
 
-Install: pip install vibesafe injectionguard
+Install: pip install vibesafex injectionguard
 """
 import textwrap
 
 try:
-    from vibesafe import scan_code, ScanResult, Issue
+    from vibesafex import scan_code, ScanResult, Issue
 except ImportError:
-    raise SystemExit("pip install vibesafe  # required for this example")
+    raise SystemExit("pip install vibesafex  # required for this example")
 
 try:
     from injectionguard import detect, is_safe, Detection, ThreatLevel
@@ -40,9 +40,9 @@ SAMPLE_CODE = textwrap.dedent("""\
 
 
 def main() -> None:
-    # ── 1. Scan code for security issues with vibesafe ───────────────
+    # ── 1. Scan code for security issues with vibesafex ───────────────
     print("=" * 60)
-    print("STEP 1: Code security scan (vibesafe)")
+    print("STEP 1: Code security scan (vibesafex)")
     print("=" * 60)
     result: ScanResult = scan_code(SAMPLE_CODE, filename="app.py")
     print(f"  Issues found: {len(result.issues)}")

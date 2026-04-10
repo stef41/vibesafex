@@ -1,10 +1,10 @@
-"""SARIF 2.1.0 output format for vibesafe scan results."""
+"""SARIF 2.1.0 output format for vibesafex scan results."""
 
 from __future__ import annotations
 
 import json
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Optional
 
 SARIF_SCHEMA = "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json"
@@ -21,7 +21,7 @@ _SEVERITY_TO_SARIF = {
 
 
 def sarif_level(severity: str) -> str:
-    """Map vibesafe severity string to a SARIF level."""
+    """Map vibesafex severity string to a SARIF level."""
     return _SEVERITY_TO_SARIF.get(severity.lower(), "warning")
 
 
@@ -66,7 +66,7 @@ class SarifResult:
 class SarifReport:
     """Build a SARIF 2.1.0 report."""
 
-    def __init__(self, tool_name: str = "vibesafe", tool_version: str = "0.2.0") -> None:
+    def __init__(self, tool_name: str = "vibesafex", tool_version: str = "0.2.0") -> None:
         self.tool_name = tool_name
         self.tool_version = tool_version
         self._results: list[SarifResult] = []
@@ -148,11 +148,11 @@ class SarifReport:
 # ------------------------------------------------------------------
 
 
-def from_scan_results(results: list[dict], tool_name: str = "vibesafe", tool_version: str = "0.2.0") -> SarifReport:
-    """Convert a list of vibesafe scan result dicts to a :class:`SarifReport`.
+def from_scan_results(results: list[dict], tool_name: str = "vibesafex", tool_version: str = "0.2.0") -> SarifReport:
+    """Convert a list of vibesafex scan result dicts to a :class:`SarifReport`.
 
     Each dict is expected to have keys matching
-    :class:`vibesafe.scanner.Issue` attributes: ``code``, ``message``,
+    :class:`vibesafex.scanner.Issue` attributes: ``code``, ``message``,
     ``severity``, and optionally ``path``, ``line``, ``column``.
     """
     report = SarifReport(tool_name=tool_name, tool_version=tool_version)

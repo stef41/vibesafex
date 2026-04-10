@@ -1,4 +1,4 @@
-name: 'vibesafe'
+name: 'vibesafex'
 description: 'Scan AI-generated Python code for security issues and anti-patterns'
 branding:
   icon: 'shield'
@@ -18,7 +18,7 @@ inputs:
     required: false
     default: 'error'
   version:
-    description: 'vibesafe version to install'
+    description: 'vibesafex version to install'
     required: false
     default: 'latest'
 
@@ -30,19 +30,19 @@ runs:
       with:
         python-version: '3.x'
 
-    - name: Install vibesafe
+    - name: Install vibesafex
       shell: bash
       run: |
         if [ "${{ inputs.version }}" = "latest" ]; then
-          pip install vibesafe
+          pip install vibesafex
         else
-          pip install "vibesafe==${{ inputs.version }}"
+          pip install "vibesafex==${{ inputs.version }}"
         fi
 
-    - name: Run vibesafe
+    - name: Run vibesafex
       shell: bash
       run: |
-        vibesafe scan ${{ inputs.paths }} \
+        vibesafex scan ${{ inputs.paths }} \
           --severity ${{ inputs.severity }} \
           --fail-on ${{ inputs.fail-on }} \
           --format text

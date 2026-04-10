@@ -1,4 +1,4 @@
-"""Command-line interface for vibesafe."""
+"""Command-line interface for vibesafex."""
 
 from __future__ import annotations
 
@@ -7,16 +7,16 @@ import json
 import sys
 from pathlib import Path
 
-from vibesafe import __version__
-from vibesafe.scanner import Scanner, ScanResult
+from vibesafex import __version__
+from vibesafex.scanner import Scanner, ScanResult
 
 
 def main(argv: list | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="vibesafe",
+        prog="vibesafex",
         description="AI-generated code safety scanner for the vibe coding era",
     )
-    parser.add_argument("--version", action="version", version=f"vibesafe {__version__}")
+    parser.add_argument("--version", action="version", version=f"vibesafex {__version__}")
 
     subparsers = parser.add_subparsers(dest="command")
 
@@ -91,7 +91,7 @@ def _cmd_scan(args) -> int:
 
 
 def _cmd_fix(args) -> int:
-    from vibesafe.fixer import fix_file
+    from vibesafex.fixer import fix_file
 
     files_fixed = 0
     total_fixes = 0

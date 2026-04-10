@@ -1,7 +1,6 @@
 """Edge case and integration tests."""
 
-import pytest
-from vibesafe.scanner import Scanner, scan_code
+from vibesafex.scanner import Scanner, scan_code
 
 
 class TestEdgeCases:
@@ -103,7 +102,7 @@ result = get_config(os.environ.get("CONFIG_PATH", "config.yml"))
 
     def test_scan_result_str(self):
         code = "x = eval('1')"
-        from vibesafe.scanner import Scanner, ScanResult
+        from vibesafex.scanner import Scanner, ScanResult
         s = Scanner()
         result = ScanResult()
         result.issues = s.scan_code(code)

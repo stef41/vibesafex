@@ -7,12 +7,12 @@ import re
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from vibesafe.scanner import Issue
+    from vibesafex.scanner import Issue
 
 
 def check_ai_patterns(path: str, tree: ast.AST, source: str) -> list[Issue]:
     """Detect anti-patterns commonly produced by AI code generators."""
-    from vibesafe.scanner import Issue
+    from vibesafex.scanner import Issue
 
     issues: list[Issue] = []
     lines = source.splitlines()

@@ -6,11 +6,11 @@ Demonstrates: Scanner().scan_directory(), printing results.
 import tempfile
 from pathlib import Path
 
-from vibesafe import Scanner
+from vibesafex import Scanner
 
 if __name__ == "__main__":
     # Create a sample project with some intentional issues
-    tmpdir = Path(tempfile.mkdtemp(prefix="vibesafe_demo_"))
+    tmpdir = Path(tempfile.mkdtemp(prefix="vibesafex_demo_"))
     (tmpdir / "app.py").write_text("""\
 import os
 import sys

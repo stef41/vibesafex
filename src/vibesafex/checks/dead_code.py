@@ -6,12 +6,12 @@ import ast
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from vibesafe.scanner import Issue
+    from vibesafex.scanner import Issue
 
 
 def check_dead_code(path: str, tree: ast.AST, source: str) -> list[Issue]:
     """Detect dead code, unused imports, and unreachable code."""
-    from vibesafe.scanner import Issue
+    from vibesafex.scanner import Issue
 
     issues: list[Issue] = []
 
@@ -109,7 +109,7 @@ def check_dead_code(path: str, tree: ast.AST, source: str) -> list[Issue]:
 
 def _check_unreachable(path: str, body: list, issues: list) -> None:
     """Check for statements after return/raise/break/continue."""
-    from vibesafe.scanner import Issue
+    from vibesafex.scanner import Issue
 
     for i, stmt in enumerate(body):
         if isinstance(stmt, (ast.Return, ast.Raise, ast.Break, ast.Continue)):

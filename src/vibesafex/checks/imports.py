@@ -8,7 +8,7 @@ import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from vibesafe.scanner import Issue
+    from vibesafex.scanner import Issue
 
 _STDLIB_MODULES: set | None = None
 
@@ -76,7 +76,7 @@ KNOWN_PACKAGES = {
     "orjson", "ujson", "msgpack",
     "tenacity", "backoff",
     "sentry_sdk", "prometheus_client",
-    "mcp", "vibesafe", "injectionguard",
+    "mcp", "vibesafex", "injectionguard",
     "six", "certifi", "charset_normalizer", "idna", "urllib3",
     "packaging", "pyparsing", "pygments", "markupsafe", "jinja2",
     "werkzeug", "itsdangerous",
@@ -85,7 +85,7 @@ KNOWN_PACKAGES = {
 
 def check_imports(path: str, tree: ast.AST, source: str) -> list[Issue]:
     """Detect potentially hallucinated imports."""
-    from vibesafe.scanner import Issue
+    from vibesafex.scanner import Issue
 
     issues: list[Issue] = []
     stdlib = _get_stdlib_modules()

@@ -1,14 +1,11 @@
-"""Tests for vibesafe.sarif — SARIF 2.1.0 output format."""
+"""Tests for vibesafex.sarif — SARIF 2.1.0 output format."""
 
 from __future__ import annotations
 
 import json
-import os
-import tempfile
 
-import pytest
 
-from vibesafe.sarif import (
+from vibesafex.sarif import (
     SARIF_SCHEMA,
     SARIF_VERSION,
     SarifReport,

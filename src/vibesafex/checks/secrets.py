@@ -6,7 +6,7 @@ import re
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from vibesafe.scanner import Issue
+    from vibesafex.scanner import Issue
 
 SECRET_PATTERNS = [
     (r'sk-[a-zA-Z0-9]{20,}', "VS200", "Possible OpenAI API key"),
@@ -29,7 +29,7 @@ _FALSE_POS = ("example", "xxx", "placeholder", "your_", "test_", "<your", "fake"
 
 def check_secrets(path: str, tree, source: str) -> list[Issue]:
     """Detect hardcoded secrets and API keys."""
-    from vibesafe.scanner import Issue
+    from vibesafex.scanner import Issue
 
     issues: list[Issue] = []
 

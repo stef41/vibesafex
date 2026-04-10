@@ -1,19 +1,18 @@
-"""MCP (Model Context Protocol) server exposing vibesafe scanning as tools."""
+"""MCP (Model Context Protocol) server exposing vibesafex scanning as tools."""
 
 from __future__ import annotations
 
 import json
 import sys
-from dataclasses import asdict
 from typing import Any
 
-from vibesafe.scanner import scan_code, scan_file, Issue
-from vibesafe.fixer import fix_source
+from vibesafex.scanner import scan_code, scan_file, Issue
+from vibesafex.fixer import fix_source
 
 
 TOOLS = [
     {
-        "name": "vibesafe_scan",
+        "name": "vibesafex_scan",
         "description": "Scan Python code for security issues",
         "inputSchema": {
             "type": "object",
@@ -24,7 +23,7 @@ TOOLS = [
         },
     },
     {
-        "name": "vibesafe_scan_file",
+        "name": "vibesafex_scan_file",
         "description": "Scan a Python file for security issues",
         "inputSchema": {
             "type": "object",
@@ -35,7 +34,7 @@ TOOLS = [
         },
     },
     {
-        "name": "vibesafe_fix",
+        "name": "vibesafex_fix",
         "description": "Auto-fix security issues in Python code",
         "inputSchema": {
             "type": "object",
@@ -72,7 +71,7 @@ def _success_response(id: Any, result: Any) -> dict[str, Any]:
 
 
 class MCPServer:
-    """MCP server that exposes vibesafe tools via JSON-RPC."""
+    """MCP server that exposes vibesafex tools via JSON-RPC."""
 
     def handle_request(self, request: dict[str, Any]) -> dict[str, Any]:
         """Handle a single JSON-RPC request and return a response dict."""
@@ -83,7 +82,7 @@ class MCPServer:
             return _success_response(req_id, {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "vibesafe", "version": "0.1.0"},
+                "serverInfo": {"name": "vibesafex", "version": "0.1.0"},
             })
 
         if method == "tools/list":
@@ -101,11 +100,11 @@ class MCPServer:
         arguments = params.get("arguments", {})
 
         try:
-            if tool_name == "vibesafe_scan":
+            if tool_name == "vibesafex_scan":
                 return self._tool_scan(req_id, arguments)
-            elif tool_name == "vibesafe_scan_file":
+            elif tool_name == "vibesafex_scan_file":
                 return self._tool_scan_file(req_id, arguments)
-            elif tool_name == "vibesafe_fix":
+            elif tool_name == "vibesafex_fix":
                 return self._tool_fix(req_id, arguments)
             else:
                 return _error_response(req_id, -32602, f"Unknown tool: {tool_name}")

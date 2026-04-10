@@ -6,12 +6,12 @@ import ast
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from vibesafe.scanner import Issue
+    from vibesafex.scanner import Issue
 
 
 def check_security(path: str, tree: ast.AST, source: str) -> list[Issue]:
     """Detect security anti-patterns commonly produced by AI coding agents."""
-    from vibesafe.scanner import Issue
+    from vibesafex.scanner import Issue
 
     issues: list[Issue] = []
 

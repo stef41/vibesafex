@@ -1,4 +1,4 @@
-"""Generate SVG assets for vibesafe README."""
+"""Generate SVG assets for vibesafex README."""
 
 from rich.console import Console
 from rich.table import Table
@@ -7,7 +7,7 @@ from rich.table import Table
 def generate_scan_report():
     console = Console(record=True, width=90)
 
-    table = Table(title="vibesafe scan report", show_header=True, header_style="bold red")
+    table = Table(title="vibesafex scan report", show_header=True, header_style="bold red")
     table.add_column("File", style="cyan")
     table.add_column("Line", justify="right")
     table.add_column("Code", style="yellow")
@@ -27,13 +27,13 @@ def generate_scan_report():
 
     console.print(table)
     console.print("\n[bold]4 files scanned:[/] [red]3 errors[/], [yellow]5 warnings[/], [blue]2 info[/]")
-    return console.export_svg(title="vibesafe scan")
+    return console.export_svg(title="vibesafex scan")
 
 
 def generate_checks_overview():
     console = Console(record=True, width=85)
 
-    table = Table(title="vibesafe check categories", show_header=True, header_style="bold cyan")
+    table = Table(title="vibesafex check categories", show_header=True, header_style="bold cyan")
     table.add_column("Category", style="bold")
     table.add_column("Codes", style="yellow")
     table.add_column("Checks", justify="right")
@@ -47,7 +47,7 @@ def generate_checks_overview():
 
     console.print(table)
     console.print("\n[bold green]36 built-in checks[/] • Zero dependencies • <100ms per file")
-    return console.export_svg(title="vibesafe checks")
+    return console.export_svg(title="vibesafex checks")
 
 
 if __name__ == "__main__":

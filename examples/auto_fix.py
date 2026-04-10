@@ -1,4 +1,4 @@
-"""Auto-fix common vibesafe issues and show before/after.
+"""Auto-fix common vibesafex issues and show before/after.
 
 Demonstrates: fix_file(), fix_source() with before/after comparison.
 """
@@ -6,7 +6,7 @@ Demonstrates: fix_file(), fix_source() with before/after comparison.
 import tempfile
 from pathlib import Path
 
-from vibesafe import fix_file, fix_source, can_fix, Scanner
+from vibesafex import fix_file, fix_source, can_fix, Scanner
 
 if __name__ == "__main__":
     # --- 1. Fix source code in memory ---
@@ -31,7 +31,7 @@ main()
         print(f"After:\n{result.fixed_source}")
 
     # --- 2. Fix a file on disk ---
-    tmpfile = Path(tempfile.mktemp(suffix=".py", prefix="vibesafe_fix_"))
+    tmpfile = Path(tempfile.mktemp(suffix=".py", prefix="vibesafex_fix_"))
     tmpfile.write_text("""\
 import os
 import sys

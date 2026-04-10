@@ -1,7 +1,6 @@
 """Tests for the core scanner."""
 
-import pytest
-from vibesafe.scanner import Scanner, ScanResult, Issue, scan_file, scan_directory, scan_code
+from vibesafex.scanner import Scanner, ScanResult, Issue, scan_file, scan_directory, scan_code
 
 
 class TestIssue:
@@ -111,7 +110,7 @@ class TestScanner:
 
     def test_custom_checks(self):
         def my_check(path, tree, source):
-            from vibesafe.scanner import Issue
+            from vibesafex.scanner import Issue
             return [Issue(path, 1, 0, "info", "CUSTOM", "custom check", "custom")]
         s = Scanner(checks=[my_check])
         issues = s.scan_code("x = 1")

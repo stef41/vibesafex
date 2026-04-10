@@ -2,7 +2,7 @@
 
 import json
 import pytest
-from vibesafe.cli import main
+from vibesafex.cli import main
 
 
 class TestCLIScan:
