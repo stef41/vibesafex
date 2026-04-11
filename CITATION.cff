@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use vibesafex in your research, please cite it as below."
+type: software
+title: "vibesafex"
+abstract: "Catch bugs in AI-generated code — hallucinated imports, secrets, vulnerabilities, dead code."
+authors:
+  - family-names: "B"
+    given-names: "Zacharie"
+    alias: "stef41"
+version: "0.3.0"
+date-released: "2026-04-11"
+license: Apache-2.0
+url: "https://github.com/stef41/vibesafex"
+repository-code: "https://github.com/stef41/vibesafex"
+keywords:
+  - code-review
+  - ai-safety
+  - static-analysis
+  - python
